@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureType Demo | Anti-Keylogging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="matrix-rain" id="matrixRain"></div>
+    <div class="container">
+        <header>
+            <h1 class="title-glow">SecureType</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="keyboard.html" class="active">Demo</a>
+                <a href="analysis.html">Analysis</a>
+                <a href="research.html">Paper</a>
+            </nav>
+        </header>
+
+        <main>
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem; align-items: center; background: #111; padding: 1rem; border-radius: 8px;">
+                <label><strong>Randomization Mode:</strong></label>
+                <label><input type="radio" name="mode" value="session" checked> Per-Session</label>
+                <label><input type="radio" name="mode" value="field"> Per-Field</label>
+                <label><input type="radio" name="mode" value="per-key"> Per-Key</label>
+            </div>
+
+            <div class="panel-grid">
+                <!-- Left Side: App simulation -->
+                <div style="display: flex; flex-direction: column;">
+                    <div class="input-group">
+                        <label for="password" class="sr-only">Enter Password</label>
+                        <input type="password" id="password" class="cyber-input" placeholder="CLICK TO OPEN SECURETYPE">
+                    </div>
+                    <div id="keyboard-wrapper"></div>
+                    
+                    <!-- Reveal area to prove functionality works -->
+                    <div style="margin-top: 2rem; background: #050505; border: 1px solid var(--success-color); padding: 1rem;">
+                        <h3 style="color: var(--success-color); margin-bottom: 0.5rem;">Internal State</h3>
+                        <p>Real Password Buffer: <span id="real-password" style="letter-spacing: 2px;">[HIDDEN]</span></p>
+                        <button id="reveal-btn" class="btn" style="margin-top: 1rem; font-size: 0.8rem; min-height: 30px; padding: 0.5rem 1rem;">Reveal Buffer</button>
+                    </div>
+                </div>
+
+                <!-- Right Side: Keylogger Simulation -->
+                <div class="logger-panel" id="logger-panel">
+                    <h3>Threat Intel (Keylogger View)</h3>
+                    <div id="logger-output">
+                        <div class="log-entry">Waiting for intercept...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pwField = document.getElementById('password');
+            const modeRadios = document.getElementsByName('mode');
+            
+            let currentMode = 'session';
+            modeRadios.forEach(r => r.addEventListener('change', (e) => currentMode = e.target.value));
+
+            pwField.addEventListener('focus', () => {
+                pwField.blur(); // Prevent mobile keyboard dropping down
+                SecureType.openSecureInput({
+                    targetField: '#password',
+                    mode: currentMode,
+                    container: '#keyboard-wrapper',
+                    onComplete: (text) => {
+                        pwField.value = text;
+                        document.getElementById('real-password').textContent = '[HIDDEN]';
+                        SecureType.triggerMatrixRain();
+                    },
+                    onChange: (text) => {
+                        pwField.value = '*'.repeat(text.length);
+                    }
+                });
+            });
+
+            document.getElementById('reveal-btn').addEventListener('click', () => {
+                const buffer = SecureType.getCurrentBuffer();
+                document.getElementById('real-password').textContent = buffer || '(empty)';
+            });
+        });
+    </script>
+</body>
+</html>

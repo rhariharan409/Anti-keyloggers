@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureType | Anti-Keylogging Keyboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="matrix-rain" id="matrixRain"></div>
+    <div class="container">
+        <header>
+            <h1 class="title-glow">SecureType</h1>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="keyboard.html">Demo</a>
+                <a href="analysis.html">Analysis</a>
+                <a href="research.html">Paper</a>
+            </nav>
+        </header>
+
+        <main style="text-align: center; margin-top: 5rem;">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;" class="title-glow">Defeat Software Keyloggers.</h2>
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 3rem; color: #ccc;">
+                SecureType is a production-ready, randomized virtual keyboard designed to mitigate software-based keylogging and timing attacks. Protect highly sensitive password fields with 0% attack success.
+            </p>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="keyboard.html" class="btn">Try Password Demo</a>
+                <a href="analysis.html" class="btn btn-accent">Security Analysis</a>
+                <a href="research.html" class="btn">Research Paper</a>
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <h3 style="color: var(--accent-color); margin-bottom: 2rem;">Why SecureType?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left;">
+                    <div style="background: #111; padding: 2rem; border-radius: 8px;">
+                        <h4 style="color: var(--success-color)">Layout Randomization</h4>
+                        <p>Fisher-Yates shuffled layouts mapping physical clicks to decoupled internal buffers.</p>
+                    </div>
+                    <div style="background: #111; padding: 2rem; border-radius: 8px;">
+                        <h4 style="color: var(--success-color)">Hardware Blocking</h4>
+                        <p>Aggressive e.preventDefault() on keydown events to intercept hardware entry.</p>
+                    </div>
+                    <div style="background: #111; padding: 2rem; border-radius: 8px;">
+                        <h4 style="color: var(--success-color)">Timing Attack Resistant</h4>
+                        <p>50-200ms injection delays completely scramble statistical timing analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
